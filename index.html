@@ -46,7 +46,7 @@
   .links .btn { height: 34px; padding: 0 16px; font-size: 13px; color: #fff; }
 
   /* hero */
-  .hero { padding: 72px 0 88px; }
+  .hero { padding: 72px 0 0; }
   .hero .wrap { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: center; }
   .cover { aspect-ratio: 1; background: #111; color: #fff; border-radius: 6px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); overflow: hidden; }
   .cover::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 2px; }
@@ -55,6 +55,16 @@
   .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -.02em; }
   .hero h1 i { color: var(--ink-2); }
   .listen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+
+  /* photo reel */
+  .reel { margin-top: 80px; display: grid; gap: 14px; overflow: hidden; }
+  .strip { overflow: hidden; }
+  .track { display: flex; gap: 14px; width: max-content; animation: drift 90s linear infinite; }
+  .strip.rev .track { animation-direction: reverse; animation-duration: 110s; }
+  .reel:hover .track { animation-play-state: paused; }
+  .track img { height: 300px; width: auto; border-radius: 4px; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .6s var(--ease); background: var(--soft); }
+  .track img:hover { filter: grayscale(0); }
+  @keyframes drift { to { transform: translateX(-50%); } }
 
   /* sections */
   section { padding: 96px 0; border-top: 1px solid var(--line); }
@@ -146,7 +156,10 @@
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
     .links a:not(.btn) { display: none; }
-    .hero { padding: 36px 0 64px; }
+    .hero { padding: 36px 0 0; }
+    .reel { margin-top: 48px; gap: 8px; }
+    .track { gap: 8px; }
+    .track img { height: 190px; }
     .cover { padding: 26px; }
     .cover .word { font-size: 72px; }
     section { padding: 72px 0; }
@@ -162,6 +175,8 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+    .track { animation: none; }
+    .strip { overflow-x: auto; }
   }
 </style>
 </head>
@@ -190,9 +205,13 @@
         </div>
       </div>
     </div>
+    <div class="reel reveal" aria-hidden="true">
+      <div class="strip"><div class="track" id="build"></div></div>
+      <div class="strip rev"><div class="track" id="with"></div></div>
+    </div>
   </div>
 
-  <section id="episodes">
+  <section id="episodes" style="margin-top:96px">
     <div class="wrap">
       <div class="head"><h2 class="reveal">Latest</h2></div>
       <div class="latest reveal">
@@ -237,7 +256,7 @@
   <div class="wrap">
     <a class="logo" href="#top">Heirloom</a>
     <nav aria-label="Elsewhere"><a href="#">Spotify</a><a href="#">Apple Podcasts</a><a href="#">YouTube</a><a href="#">X</a><a href="#">Instagram</a></nav>
-    <span>© <span id="yr">2026</span></span>
+    <span>© <span id="yr">2026</span> · Photos: Unsplash</span>
   </div>
 </footer>
 
@@ -262,6 +281,29 @@
   document.querySelectorAll(".hero .reveal").forEach((el, i) => setTimeout(() => el.classList.add("in"), 90 * i));
   document.querySelectorAll("section .reveal").forEach(el => io.observe(el));
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // photo reels (Unsplash, free licence). Top: why they build. Bottom: who they build with.
+  const BUILD = [
+    ["1581091226825-a6a2a5aee158", 4, 3], ["1580894732444-8ecded7900cd", 3, 4], ["1562789233-495f52b583dd", 4, 3],
+    ["1676276374309-53509b8a9b51", 3, 4], ["1681949215173-fe0d15c790c1", 4, 3], ["1581093196867-ca3dba3c721b", 3, 4],
+    ["1758685848602-09e52ef9c7d3", 4, 3], ["1532622785990-d2c36a76f5a6", 3, 4]
+  ];
+  const WITH = [
+    ["1598979072814-fa8af5d80de8", 4, 3], ["1504888060547-83cbe78ccfe0", 3, 4], ["1758874959821-5484186a8d21", 4, 3],
+    ["1440367850806-da68da359421", 3, 4], ["1576089073624-b5751a8f4de9", 4, 3], ["1593100126453-19b562a800c1", 3, 4],
+    ["1612011453414-99e26bdf7d89", 4, 3], ["1660227767957-3ecc696e0dec", 3, 4], ["1758522487326-c9e158a9c44a", 4, 3], ["1578496780896-7081cc23c111", 4, 3]
+  ];
+  function fill(id, list) {
+    const el = document.getElementById(id);
+    [...list, ...list].forEach(([pid, w, h]) => {
+      const img = new Image();
+      img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      img.width = Math.round(300 * w / h); img.height = 300;
+      img.src = `https://images.unsplash.com/photo-${pid}?w=${Math.round(640 * w / h)}&h=640&fit=crop&crop=faces,center&q=70&auto=format`;
+      el.appendChild(img);
+    });
+  }
+  fill("build", BUILD); fill("with", WITH);
 
   // newsletter pop-up: once per visitor
   const modal = document.getElementById("modal");
