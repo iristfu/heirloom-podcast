@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Build This? — a podcast with Iris & Nami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f4;
+    --ink: #2b2226;
+    --muted: #8a7b80;
+    --line: #e7dcd8;
+    --rose: #b5576f;
+    --blush: #f3e4e2;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+  /* top bar */
+  .bar { background: var(--ink); color: #f3e4e2; font-size: 12px; letter-spacing: .02em; text-align: center; padding: 9px 16px; }
+  .bar b { font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; margin-right: 10px; opacity: .7; }
+  .bar a { border-bottom: 1px solid rgba(243,228,226,.4); margin-left: 8px; }
+
+  /* nav */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .logo { font-family: var(--serif); font-style: italic; font-size: 24px; font-weight: 400; letter-spacing: -.01em; }
+  .links { display: flex; gap: 28px; font-size: 13px; color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); margin-bottom: 22px; }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -.025em; max-width: 14ch; }
+  h1 em { color: var(--rose); font-weight: 300; }
+  .lede { margin-top: 28px; max-width: 54ch; font-size: 17px; color: #5d4f54; }
+  .listen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .pill { font-size: 13px; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; transition: .2s; }
+  .pill:hover { border-color: var(--rose); color: var(--rose); }
+  .pill.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pill.dark:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+  /* section heads */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -.01em; }
+  .count { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  /* episode list, Founders-style */
+  .eps { list-style: none; }
+  .ep { display: flex; align-items: baseline; gap: 18px; padding: 15px 0; border-bottom: 1px dotted var(--line); }
+  .ep:first-child { border-top: 1px dotted var(--line); }
+  .no { font-size: 11px; color: var(--muted); width: 48px; flex: none; font-variant-numeric: tabular-nums; }
+  .title { font-family: var(--serif); font-size: 19px; font-weight: 400; }
+  .ep a:hover .title { color: var(--rose); }
+  .who { font-size: 13px; color: var(--muted); margin-left: 6px; }
+  .dots { flex: 1; border-bottom: 1px dotted #d5c6c2; transform: translateY(-4px); min-width: 24px; }
+  .date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .soon { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); background: var(--blush); padding: 3px 9px; border-radius: 999px; }
+
+  /* four questions */
+  .qs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .q { background: var(--bg); padding: 34px 32px 38px; }
+  .q span { font-family: var(--serif); font-style: italic; color: var(--rose); font-size: 15px; }
+  .q p { font-family: var(--serif); font-size: 23px; line-height: 1.25; font-weight: 300; margin-top: 10px; letter-spacing: -.01em; }
+
+  /* hosts */
+  .hosts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .host { display: flex; gap: 20px; align-items: flex-start; }
+  .avatar { width: 76px; height: 76px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--rose); background: var(--blush); }
+  .host h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; }
+  .host p { color: #5d4f54; margin-top: 4px; max-width: 38ch; }
+  .placeholder { color: var(--muted); font-style: italic; }
+
+  /* newsletter */
+  .news { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .news p { color: #5d4f54; margin-top: 8px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; font: inherit; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; outline: none; }
+  input:focus { border-color: var(--rose); }
+  button { font: inherit; font-size: 13px; padding: 12px 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); cursor: pointer; }
+  button:hover { background: var(--rose); }
+
+  footer { padding: 40px 0 64px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  footer .cols { display: flex; gap: 28px; flex-wrap: wrap; }
+  footer a:hover { color: var(--ink); }
+
+  /* name tester (remove before launch) */
+  .tester { position: fixed; right: 18px; bottom: 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(43,34,38,.08); font-size: 12px; z-index: 10; }
+  .tester label { display: block; color: var(--muted); margin-bottom: 6px; letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+  .tester select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .links { display: none; }
+    .hero { padding: 64px 0 52px; }
+    .qs, .hosts, .news { grid-template-columns: 1fr; }
+    .dots, .who { display: none; }
+    .ep { flex-wrap: wrap; gap: 6px 14px; }
+    form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><b>New show</b>Episode 1 coming December 2026<a href="#episodes">See what's coming →</a></div>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#" data-name>Why Build This?</a>
+    <div class="links">
+      <a href="#episodes">Episodes</a>
+      <a href="#questions">The questions</a>
+      <a href="#hosts">Hosts</a>
+      <a href="#newsletter">Newsletter</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">A podcast with Iris &amp; Nami</div>
+    <h1>Why are you building <em>what you're building?</em></h1>
+    <p class="lede">Curious conversations with the people shaping Silicon Valley about what they're building, who it's for, and who inherits it.</p>
+    <div class="listen">
+      <a class="pill dark" href="#">Listen on Spotify</a>
+      <a class="pill" href="#">Apple Podcasts</a>
+      <a class="pill" href="#">YouTube</a>
+    </div>
+  </header>
+
+  <section id="episodes">
+    <div class="head"><h2>Episodes</h2><span class="count">Season 1</span></div>
+    <ul class="eps">
+      <li><a class="ep" href="#">
+        <span class="no">No. 002</span>
+        <span class="title">Myra Ahmad <span class="who">— why this, and why now?</span></span>
+        <span class="dots"></span><span class="soon">Coming soon</span>
+      </a></li>
+      <li><a class="ep" href="#">
+        <span class="no">No. 001</span>
+        <span class="title">Why we're starting <span data-name>Why Build This?</span> <span class="who">— Iris &amp; Nami</span></span>
+        <span class="dots"></span><span class="soon">Coming soon</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section id="questions">
+    <div class="head"><h2>Four questions we ask everyone</h2></div>
+    <div class="qs">
+      <div class="q"><span>i.</span><p>Why are you doing what you're doing?</p></div>
+      <div class="q"><span>ii.</span><p>Who is it for?</p></div>
+      <div class="q"><span>iii.</span><p>How does it affect children, future generations and the nation?</p></div>
+      <div class="q"><span>iv.</span><p>Is this the best use of your effort toward that goal?</p></div>
+    </div>
+  </section>
+
+  <section id="hosts">
+    <div class="head"><h2>Your hosts</h2></div>
+    <div class="hosts">
+      <div class="host"><div class="avatar">I</div><div><h3>Iris Fu</h3><p class="placeholder">Short bio goes here.</p></div></div>
+      <div class="host"><div class="avatar">N</div><div><h3>Nami Lindquist</h3><p class="placeholder">Short bio goes here.</p></div></div>
+    </div>
+  </section>
+
+  <section id="newsletter">
+    <div class="news">
+      <div><h2>Get new episodes by email</h2><p>One email when an episode drops. Nothing else.</p></div>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks ♡';">
+        <input type="email" placeholder="you@email.com" required>
+        <button>Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 <span data-name>Why Build This?</span></span>
+    <div class="cols">
+      <a href="#">Spotify</a><a href="#">Apple</a><a href="#">YouTube</a>
+      <a href="#">X</a><a href="#">Instagram</a><a href="#">Substack</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Name tester: lets you preview candidate names. Delete this block once you pick one. -->
+<div class="tester">
+  <label for="nm">Try a name</label>
+  <select id="nm"></select>
+</div>
+<script>
+  const NAMES = ["Why Build This?", "Worth Building", "Who Inherits It", "Heirloom", "For Whom", "Why She Built This", "Who's Building?", "A Stake in the Future"];
+  const sel = document.getElementById("nm");
+  NAMES.forEach(n => sel.add(new Option(n, n)));
+  function setName(n) {
+    document.querySelectorAll("[data-name]").forEach(el => el.textContent = n);
+    document.title = n + " — a podcast with Iris & Nami";
+    sel.value = n;
+  }
+  sel.onchange = () => setName(sel.value);
+  setName(new URLSearchParams(location.search).get("name") || NAMES[0]);
+</script>
+</body>
+</html>
