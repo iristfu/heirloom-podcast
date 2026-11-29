@@ -4,208 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heirloom</title>
-<meta name="description" content="A podcast with Iris Fu and Nami Lindquist.">
+<meta name="description" content="Conversations with the people building Silicon Valley about why they build, and who it's for.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='8' fill='none' stroke='%230a0a0a' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='16' r='8' fill='none' stroke='%230a0a0a' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
-    --ink: #0a0a0a;
-    --ink-2: #525252;
-    --muted: #a3a3a3;
-    --line: #ececec;
-    --sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-    --mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    --ink: #111111;
+    --ink-2: #555555;
+    --muted: #8f8f8f;
+    --line: #e6e6e6;
+    --soft: #f4f4f3;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
     --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
-  ::selection { background: #0a0a0a; color: #fff; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  ::selection { background: #111; color: #fff; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .serif { font-family: var(--serif); font-weight: 400; }
 
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.8); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: border-color .3s; }
-  .nav.scrolled { border-color: var(--line); }
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
-  .mark { width: 22px; height: 22px; }
-  .links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--ink-2); }
+  .logo { font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+  .links { display: flex; align-items: center; gap: 30px; font-size: 13.5px; color: var(--ink-2); }
   .links a:hover { color: var(--ink); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font: 500 14px var(--sans); background: var(--ink); color: #fff; border: 1px solid var(--ink); cursor: pointer; transition: opacity .2s, border-color .2s; }
-  .btn:hover { opacity: .82; }
-  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn.ghost:hover { opacity: 1; border-color: var(--ink); }
-  .links .btn { height: 34px; padding: 0 14px; font-size: 13px; color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 42px; padding: 0 20px; border-radius: 999px; font: 500 14px var(--sans); background: var(--ink); color: #fff; border: 1px solid var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
+  .btn:hover { background: #333; border-color: #333; }
+  .btn.line { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn.line:hover { border-color: var(--ink); }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .links .btn { height: 34px; padding: 0 16px; font-size: 13px; color: #fff; }
 
-  .hero { position: relative; padding: 140px 0 150px; overflow: hidden; isolation: isolate; }
-  .aura { position: absolute; z-index: -1; right: -12%; top: -10%; width: 760px; height: 760px; filter: blur(70px); opacity: .75; pointer-events: none; }
-  .aura i { position: absolute; border-radius: 50%; mix-blend-mode: multiply; animation: drift 18s ease-in-out infinite alternate; }
-  .aura i:nth-child(1) { width: 58%; height: 58%; left: 10%; top: 12%; background: #ffd6e4; }
-  .aura i:nth-child(2) { width: 52%; height: 52%; left: 38%; top: 30%; background: #dcd6ff; animation-delay: -6s; animation-duration: 22s; }
-  .aura i:nth-child(3) { width: 44%; height: 44%; left: 22%; top: 46%; background: #d2ecff; animation-delay: -12s; animation-duration: 26s; }
-  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.08); } 100% { transform: translate(-30px,30px) scale(.96); } }
-  h1 { font-size: clamp(48px, 8.2vw, 112px); font-weight: 500; line-height: .98; letter-spacing: -.055em; max-width: 11ch; }
-  .lede { margin-top: 32px; font-size: 19px; color: var(--ink-2); letter-spacing: -.01em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  /* hero */
+  .hero { padding: 72px 0 88px; }
+  .hero .wrap { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: center; }
+  .cover { aspect-ratio: 1; background: #111; color: #fff; border-radius: 6px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); overflow: hidden; }
+  .cover::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 2px; }
+  .cover .word { font-family: var(--serif); font-size: 92px; line-height: .9; letter-spacing: -.02em; position: relative; }
+  .cover .word i { font-style: italic; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -.02em; }
+  .hero h1 i { color: var(--ink-2); }
+  .listen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 
-  section { padding: 120px 0; border-top: 1px solid var(--line); }
-  .label { font: 400 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 48px; }
+  /* sections */
+  section { padding: 96px 0; border-top: 1px solid var(--line); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -.015em; }
+  .head a { font-size: 13.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .head a:hover { color: var(--ink); border-color: var(--ink); }
 
-  .statement { font-size: clamp(30px, 4.2vw, 52px); font-weight: 400; line-height: 1.12; letter-spacing: -.035em; max-width: 20ch; }
-  .statement span { color: var(--muted); }
+  /* latest */
+  .latest { display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px; align-items: end; }
+  .video { position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #1c1c1c, #2b2b2b); border-radius: 6px; overflow: hidden; display: grid; place-items: center; color: #fff; cursor: pointer; }
+  .video .ep { position: absolute; left: 24px; top: 20px; font-size: 12px; letter-spacing: .08em; opacity: .7; }
+  .video .wm { position: absolute; right: 24px; bottom: 16px; font-family: var(--serif); font-size: 28px; opacity: .55; }
+  .play { width: 76px; height: 76px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; transition: transform .35s var(--ease); }
+  .video:hover .play { transform: scale(1.07); }
+  .play svg { width: 24px; height: 24px; margin-left: 4px; }
+  .latest .num { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .latest h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.02; letter-spacing: -.015em; margin: 10px 0 28px; }
+  .latest .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  .qs { list-style: none; }
-  .qs li { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; padding: 30px 0; border-top: 1px solid var(--line); transition: padding .4s var(--ease), opacity .8s var(--ease), transform .8s var(--ease); }
-  .qs li:last-child { border-bottom: 1px solid var(--line); }
-  .qs li:hover { padding-left: 12px; }
-  .qs .n { font: 400 13px var(--mono); color: var(--muted); }
-  .qs p { font-size: clamp(24px, 3.2vw, 40px); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; }
-
+  /* episode list */
   .eps { list-style: none; }
-  .eps a { display: flex; align-items: baseline; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .eps a { display: grid; grid-template-columns: 70px 1fr auto; align-items: baseline; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); transition: padding .35s var(--ease); }
   .eps li:last-child a { border-bottom: 1px solid var(--line); }
-  .eps .n { font: 400 13px var(--mono); color: var(--muted); width: 64px; flex: none; }
-  .eps .t { font-size: 20px; font-weight: 500; letter-spacing: -.02em; transition: color .2s; }
-  .eps a:hover .t { color: var(--ink-2); }
-  .eps .dots { flex: 1; border-bottom: 1px dotted #d4d4d4; transform: translateY(-5px); min-width: 20px; }
-  .eps .d { font: 400 13px var(--mono); color: var(--muted); }
+  .eps a:hover { padding-left: 10px; }
+  .eps .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .eps .t { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+  .eps .d { font-size: 13px; color: var(--muted); }
 
-  .hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 620px; }
-  .host .photo { aspect-ratio: 4/5; border-radius: 16px; background: #f5f5f5; margin-bottom: 18px; overflow: hidden; position: relative; }
-  .host .photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 20%, rgba(255,214,228,.55), transparent 55%), radial-gradient(circle at 20% 90%, rgba(210,236,255,.6), transparent 55%); }
-  .host h3 { font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+  /* questions */
+  .qs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .qs div { padding: 26px 26px 0 0; }
+  .qs div + div { padding-left: 26px; border-left: 1px solid var(--line); }
+  .qs span { font-size: 13px; color: var(--muted); }
+  .qs p { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin-top: 14px; }
 
-  .sub { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
-  .sub h2 { font-size: clamp(30px, 4.2vw, 52px); font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
-  form { display: flex; gap: 8px; }
-  input { flex: 1; height: 48px; padding: 0 18px; font: 15px var(--sans); border: 1px solid var(--line); border-radius: 999px; outline: none; transition: border-color .2s; background: #fff; }
-  input:focus { border-color: var(--ink); }
-  form .btn { height: 48px; padding: 0 22px; }
+  /* hosts */
+  .hosts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 760px; }
+  .photo { aspect-ratio: 4/5; background: var(--soft); border-radius: 6px; margin-bottom: 16px; }
+  .hosts h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1; }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 13px; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  /* newsletter band */
+  .band { background: #111; color: #fff; border: 0; }
+  .band .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .band h2 { color: #fff; }
+  .band form { display: flex; gap: 8px; }
+  .band input { flex: 1; height: 48px; padding: 0 20px; font: 15px var(--sans); border-radius: 999px; border: 1px solid #333; background: #1b1b1b; color: #fff; outline: none; }
+  .band input::placeholder { color: #777; }
+  .band input:focus { border-color: #fff; }
+  .band .btn { height: 48px; background: #fff; color: #111; border-color: #fff; }
+  .band .btn:hover { background: #ddd; }
+
+  footer { padding: 36px 0 52px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer .logo { color: var(--ink); font-size: 24px; }
   footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
   footer a:hover { color: var(--ink); }
 
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  /* newsletter pop-up */
+  .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(17,17,17,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .4s var(--ease); }
+  .modal.open { opacity: 1; pointer-events: auto; }
+  .card { position: relative; width: 100%; max-width: 440px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); transform: translateY(14px); transition: transform .5s var(--ease); }
+  .modal.open .card { transform: none; }
+  .card .top { background: #111; color: #fff; padding: 34px 32px 28px; }
+  .card .top .logo { font-size: 44px; }
+  .card .body { padding: 28px 32px 22px; }
+  .card h2 { font-size: 30px; line-height: 1.05; }
+  .card form { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
+  .card input { height: 46px; padding: 0 18px; font: 15px var(--sans); border: 1px solid var(--line); border-radius: 999px; outline: none; }
+  .card input:focus { border-color: var(--ink); }
+  .card .btn { height: 46px; }
+  .card .close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: #fff; opacity: .7; font-size: 22px; cursor: pointer; }
+  .card .close:hover { opacity: 1; }
+  .card .nope { display: block; margin: 14px auto 0; background: none; border: 0; font: 13px var(--sans); color: var(--muted); cursor: pointer; }
+  .card .nope:hover { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .cover { max-width: 420px; }
+    .latest { grid-template-columns: 1fr; gap: 24px; }
+    .qs { grid-template-columns: 1fr 1fr; }
+    .qs div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .qs div:nth-child(n+3) { padding-top: 34px; }
+    .band .wrap { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
     .links a:not(.btn) { display: none; }
-    .hero { padding: 88px 0 100px; }
-    .aura { width: 520px; height: 520px; right: -50%; top: -6%; }
-    section { padding: 80px 0; }
-    .qs li { grid-template-columns: 48px 1fr; padding: 22px 0; }
-    .eps .dots { display: none; }
-    .eps .d { margin-left: auto; }
+    .hero { padding: 36px 0 64px; }
+    .cover { padding: 26px; }
+    .cover .word { font-size: 72px; }
+    section { padding: 72px 0; }
+    .eps a { grid-template-columns: 44px 1fr auto; gap: 12px; }
+    .eps .t { font-size: 25px; }
+    .qs { grid-template-columns: 1fr; }
+    .qs div, .qs div + div { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .qs p { font-size: 27px; }
     .hosts { gap: 14px; }
-    .sub { grid-template-columns: 1fr; gap: 28px; }
-    form { flex-direction: column; }
+    .hosts h3 { font-size: 24px; }
+    .band form { flex-direction: column; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after { transition: none !important; }
     .reveal { opacity: 1; transform: none; }
   }
-
-  /* newsletter pop-up */
-  .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity .5s var(--ease); }
-  .modal.open { opacity: 1; pointer-events: auto; }
-  .card { position: relative; width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 44px 36px 30px; text-align: center; box-shadow: 0 40px 80px -30px rgba(10,10,10,.25); overflow: hidden; transform: translateY(16px) scale(.98); transition: transform .6s var(--ease); }
-  .modal.open .card { transform: none; }
-  .card::before { content: ""; position: absolute; inset: -40% -20% auto; height: 260px; background: radial-gradient(circle at 30% 50%, #ffd6e4, transparent 60%), radial-gradient(circle at 70% 50%, #dcd6ff, transparent 60%); filter: blur(30px); opacity: .7; z-index: 0; }
-  .card > * { position: relative; }
-  .card .mark { width: 34px; height: 34px; margin-bottom: 18px; }
-  .card h2 { font-size: 30px; font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
-  .card p { color: var(--ink-2); margin: 12px 0 26px; }
-  .card form { flex-direction: column; }
-  .card input { flex: none; text-align: center; }
-  .card .close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; z-index: 1; }
-  .card .close:hover { color: var(--ink); background: #f5f5f5; }
-  .card .skip { margin-top: 16px; background: none; border: 0; font: 13px var(--sans); color: var(--muted); cursor: pointer; }
-  .card .skip:hover { color: var(--ink); }
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Heirloom">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
-      Heirloom
-    </a>
+    <a class="logo" href="#top">Heirloom</a>
     <nav class="links" aria-label="Main">
-      <a href="#about">About</a>
       <a href="#episodes">Episodes</a>
+      <a href="#about">About</a>
       <a href="#hosts">Hosts</a>
-      <a class="btn" href="#subscribe">Subscribe</a>
+      <a class="btn" href="#newsletter">Newsletter</a>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="hero" id="top">
-    <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <h1 class="reveal">Build something worth inheriting.</h1>
-      <p class="lede reveal">A podcast with Iris Fu and Nami Lindquist.</p>
-      <div class="cta reveal">
-        <a class="btn" href="#">Spotify</a>
-        <a class="btn ghost" href="#">Apple Podcasts</a>
-        <a class="btn ghost" href="#">YouTube</a>
+      <div class="cover reveal" aria-hidden="true"><div class="word">Heir<i>loom</i></div></div>
+      <div>
+        <h1 class="reveal">Conversations with the people building Silicon Valley about <i>why they build,</i> and who it's for.</h1>
+        <div class="listen reveal">
+          <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.09-.5 9.73 1.11.3.18.39.57.2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.33.37.22.48.7.25 1.07Zm.1-2.83C14.7 8.94 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.1 1.33a.94.94 0 0 1-.94 1.62Z"/></svg>Spotify</a>
+          <a class="btn line" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-3.2 15.33.75.75 0 1 0 .6-1.37 6.5 6.5 0 1 1 5.2 0 .75.75 0 1 0 .6 1.37A8 8 0 0 0 12 2Zm0 4a4 4 0 0 0-1.7 7.62.75.75 0 0 0 .64-1.36 2.5 2.5 0 1 1 2.12 0 .75.75 0 1 0 .64 1.36A4 4 0 0 0 12 6Zm0 3.5a1.5 1.5 0 0 0-1.5 1.5c0 .5.25.95.63 1.22L10.6 21a1.4 1.4 0 0 0 2.8 0l-.53-8.78A1.5 1.5 0 0 0 12 9.5Z"/></svg>Apple Podcasts</a>
+          <a class="btn line" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>YouTube</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <section id="about">
-    <div class="wrap">
-      <div class="label">About</div>
-      <p class="statement reveal">Silicon Valley builds the future. <span>We ask the people building it why, and who it's for.</span></p>
-    </div>
-  </section>
-
-  <section id="questions">
-    <div class="wrap">
-      <div class="label">Four questions for every guest</div>
-      <ol class="qs">
-        <li class="reveal"><span class="n">01</span><p>Why are you doing what you're doing?</p></li>
-        <li class="reveal"><span class="n">02</span><p>Who is it for?</p></li>
-        <li class="reveal"><span class="n">03</span><p>How does it shape the next generation?</p></li>
-        <li class="reveal"><span class="n">04</span><p>Is this the best use of your effort?</p></li>
-      </ol>
-    </div>
-  </section>
-
   <section id="episodes">
     <div class="wrap">
-      <div class="label">Episodes</div>
+      <div class="head"><h2 class="reveal">Latest</h2></div>
+      <div class="latest reveal">
+        <a class="video" href="#" aria-label="Watch episode 001">
+          <span class="ep">EP. 001</span>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="wm">Heirloom</span>
+        </a>
+        <div>
+          <span class="num">001</span>
+          <h3>Iris &amp; Nami</h3>
+          <div class="row">
+            <a class="btn" href="#">Watch</a>
+            <a class="btn line" href="#">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="head" style="margin-top:88px"><h2 class="reveal">All episodes</h2></div>
       <ul class="eps">
-        <li class="reveal"><a href="#"><span class="n">002</span><span class="t">Myra Ahmad</span><span class="dots"></span><span class="d">Soon</span></a></li>
-        <li class="reveal"><a href="#"><span class="n">001</span><span class="t">Iris &amp; Nami</span><span class="dots"></span><span class="d">Soon</span></a></li>
+        <li class="reveal"><a href="#"><span class="n">002</span><span class="t">Myra Ahmad</span><span class="d">Soon</span></a></li>
+        <li class="reveal"><a href="#"><span class="n">001</span><span class="t">Iris &amp; Nami</span><span class="d">Soon</span></a></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head"><h2 class="reveal">Four questions for every guest</h2></div>
+      <div class="qs reveal">
+        <div><span>01</span><p>Why are you doing what you're doing?</p></div>
+        <div><span>02</span><p>Who is it for?</p></div>
+        <div><span>03</span><p>How does it shape the next generation?</p></div>
+        <div><span>04</span><p>Is this the best use of your effort?</p></div>
+      </div>
     </div>
   </section>
 
   <section id="hosts">
     <div class="wrap">
-      <div class="label">Hosts</div>
+      <div class="head"><h2 class="reveal">Hosts</h2></div>
       <div class="hosts">
-        <div class="host reveal"><div class="photo"></div><h3>Iris Fu</h3></div>
-        <div class="host reveal"><div class="photo"></div><h3>Nami Lindquist</h3></div>
+        <div class="reveal"><div class="photo"></div><h3>Iris Fu</h3></div>
+        <div class="reveal"><div class="photo"></div><h3>Nami Lindquist</h3></div>
       </div>
     </div>
   </section>
 
-  <section id="subscribe">
-    <div class="wrap sub">
-      <h2 class="reveal">Get new episodes<br>by email.</h2>
-      <form id="form" class="reveal">
+  <section class="band" id="newsletter">
+    <div class="wrap">
+      <h2>Get every episode first.</h2>
+      <form id="form">
         <label for="email" class="sr">Email</label>
         <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
         <button class="btn" type="submit">Subscribe</button>
@@ -216,35 +257,35 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Heirloom</span>
-    <nav aria-label="Elsewhere"><a href="#">Spotify</a><a href="#">Apple</a><a href="#">YouTube</a><a href="#">X</a><a href="#">Instagram</a></nav>
+    <a class="logo" href="#top">Heirloom</a>
+    <nav aria-label="Elsewhere"><a href="#">Spotify</a><a href="#">Apple Podcasts</a><a href="#">YouTube</a><a href="#">X</a><a href="#">Instagram</a></nav>
+    <span>© <span id="yr">2026</span></span>
   </div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
   <div class="card">
     <button class="close" id="m-close" aria-label="Close">×</button>
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    <h2 id="modal-title">Get every episode first.</h2>
-    <p>Heirloom, in your inbox when a new conversation drops.</p>
-    <form id="m-form">
-      <label for="m-email" class="sr">Email</label>
-      <input id="m-email" type="email" placeholder="you@example.com" required autocomplete="email">
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <button class="skip" id="m-skip">No thanks</button>
+    <div class="top"><div class="logo">Heirloom</div></div>
+    <div class="body">
+      <h2 id="modal-title">Get every episode first.</h2>
+      <form id="m-form">
+        <label for="m-email" class="sr">Email</label>
+        <input id="m-email" type="email" placeholder="you@example.com" required autocomplete="email">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <button class="nope" id="m-skip">No thanks</button>
+    </div>
   </div>
 </div>
 
 <script>
-  const nav = document.getElementById("nav");
-  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
-  document.querySelectorAll(".hero .reveal").forEach((el, i) => setTimeout(() => el.classList.add("in"), 80 * i));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll(".hero .reveal").forEach((el, i) => setTimeout(() => el.classList.add("in"), 90 * i));
   document.querySelectorAll("section .reveal").forEach(el => io.observe(el));
-  // not connected to an email service yet
   document.getElementById("yr").textContent = new Date().getFullYear();
-  // newsletter pop-up: once per visitor (not connected to an email service yet)
+
+  // newsletter pop-up: once per visitor
   const modal = document.getElementById("modal");
   const closeModal = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); localStorage.setItem("heirloom-popup", "1"); };
   if (!localStorage.getItem("heirloom-popup")) setTimeout(() => { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.getElementById("m-email").focus({ preventScroll: true }); }, 1200);
