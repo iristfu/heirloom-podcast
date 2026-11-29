@@ -243,7 +243,6 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
   document.querySelectorAll("section .reveal").forEach(el => io.observe(el));
   // not connected to an email service yet
-  document.getElementById("form").onsubmit = e => { e.preventDefault(); e.target.querySelector("button").textContent = "Subscribed"; };
   document.getElementById("yr").textContent = new Date().getFullYear();
   // newsletter pop-up: once per visitor (not connected to an email service yet)
   const modal = document.getElementById("modal");
@@ -253,7 +252,28 @@
   document.getElementById("m-skip").onclick = closeModal;
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
   addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-  document.getElementById("m-form").onsubmit = e => { e.preventDefault(); e.target.querySelector("button").textContent = "You're in"; setTimeout(closeModal, 900); };
+
+  // ---- Email signup (Kit) ----
+  // Paste from Kit: Grow > Landing Pages & Forms > your form > Embed > HTML.
+  // action = the <form action="..."> URL; field = the email <input name="...">.
+  const KIT = { action: "", field: "email_address" };
+
+  const sink = document.createElement("iframe");
+  sink.name = "kit-sink"; sink.hidden = true; document.body.appendChild(sink);
+  function wire(form, done) {
+    const input = form.querySelector("input[type=email]");
+    const btn = form.querySelector("button");
+    form.addEventListener("submit", e => {
+      if (!KIT.action) { e.preventDefault(); console.warn("Kit form URL not set yet"); }
+      else { form.action = KIT.action; form.method = "post"; form.target = "kit-sink"; input.name = KIT.field; }
+      btn.textContent = "You're in";
+      btn.disabled = true;
+      localStorage.setItem("heirloom-popup", "1");
+      setTimeout(() => { input.value = ""; done && done(); }, 900);
+    });
+  }
+  wire(document.getElementById("form"));
+  wire(document.getElementById("m-form"), closeModal);
 </script>
 </body>
 </html>
