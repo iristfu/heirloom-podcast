@@ -6,3 +6,4 @@ Static one-page site (`index.html`, no build step), hosted on GitHub Pages from 
 - Email signup: both forms post to a Kit form via `KIT.action` at the bottom of index.html. Double opt-in is on.
 - Preview locally: `python3 -m http.server 8765` in this folder.
 - Not wired yet: listen links, host photos.
+- Brand images in `brand/`: podcast cover (3000², for Spotify/Apple), profile avatar, YouTube banner, X header, link-preview image (og). Regenerate with `node brand/make_brand.js <fonts-dir> brand` (fonts-dir = unpacked `@fontsource/instrument-serif` and `@fontsource/inter` from `npm pack`).
