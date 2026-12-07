@@ -1,6 +1,6 @@
 # Heirloom podcast website
 
-Static one-page site (`index.html`, no build step), hosted on GitHub Pages from `main`.
+Static one-page site (`index.html`, no build step), hosted on GitHub Pages from `main` at **https://heirloompod.com** (custom domain set by the `CNAME` file; DNS in Iris's Cloudflare: four A records to GitHub Pages' 185.199.108-111.153 and `www` CNAME to iristfu.github.io, all DNS only). The old iristfu.github.io/heirloom-podcast URL redirects there. Use heirloompod.com in every absolute link.
 
 - Look: Silicon Valley tech podcast (think Colossus, Acquired), not an AI startup and not themed. White and black, Instrument Serif headlines, Inter for UI, episode- and video-first. No gradients, eyebrow labels, filler subtitles or "a podcast with..." lines.
 - Email signup: both forms post to a Kit form via `KIT.action` at the bottom of index.html. Double opt-in is on.
