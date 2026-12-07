@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://heirloompod.com/brand/og-1200x630.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="brand/avatar-1080.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="brand/favicon.png">
+<link rel="apple-touch-icon" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,7 +41,9 @@
   /* nav */
   .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+  .logo { font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: .3em; }
+  .logo i { font-style: italic; }
+  .logo img { height: 1.05em; width: auto; flex: none; }
   .links { display: flex; align-items: center; gap: 30px; font-size: 13.5px; color: var(--ink-2); }
   .links a:hover { color: var(--ink); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 42px; padding: 0 20px; border-radius: 999px; font: 500 14px var(--sans); background: var(--ink); color: #fff; border: 1px solid var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
@@ -54,10 +56,7 @@
   /* hero */
   .hero { padding: 72px 0 0; }
   .hero .wrap { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: center; }
-  .cover { aspect-ratio: 1; background: #111; color: #fff; border-radius: 6px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); overflow: hidden; }
-  .cover::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 2px; }
-  .cover .word { font-family: var(--serif); font-size: 92px; line-height: .9; letter-spacing: -.02em; position: relative; }
-  .cover .word i { font-style: italic; }
+  .cover { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
   .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -.02em; }
   .hero h1 i { color: var(--ink-2); }
   .listen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
@@ -166,8 +165,6 @@
     .reel { margin-top: 48px; gap: 8px; }
     .track { gap: 8px; }
     .track img { height: 190px; }
-    .cover { padding: 26px; }
-    .cover .word { font-size: 72px; }
     section { padding: 72px 0; }
     .eps a { grid-template-columns: 44px 1fr auto; gap: 12px; }
     .eps .t { font-size: 25px; }
@@ -190,7 +187,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top">Heirloom</a>
+    <a class="logo" href="#top" aria-label="Heirloom"><img src="brand/tomato.svg" alt="" width="52" height="44"><span>Heir<i>loom</i></span></a>
     <nav class="links" aria-label="Main">
       <a href="#episodes">Episodes</a>
       <a class="btn" href="#newsletter">Subscribe</a>
@@ -201,13 +198,13 @@
 <main>
   <div class="hero" id="top">
     <div class="wrap">
-      <div class="cover reveal" aria-hidden="true"><div class="word">Heir<i>loom</i></div></div>
+      <img class="cover reveal" src="brand/cover-1200.jpg" width="1200" height="1200" alt="Heirloom cover art">
       <div>
         <h1 class="reveal">Conversations with the people building Silicon Valley about why they build, and who they build with.</h1>
         <div class="listen reveal">
           <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.62.62 0 0 1-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.09-.5 9.73 1.11.3.18.39.57.2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.64-1.1 8.16-.57 11.24 1.33.37.22.48.7.25 1.07Zm.1-2.83C14.7 8.94 9.38 8.77 6.3 9.7a.94.94 0 1 1-.54-1.8c3.53-1.07 9.4-.86 13.1 1.33a.94.94 0 0 1-.94 1.62Z"/></svg>Spotify</a>
           <a class="btn line" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-3.2 15.33.75.75 0 1 0 .6-1.37 6.5 6.5 0 1 1 5.2 0 .75.75 0 1 0 .6 1.37A8 8 0 0 0 12 2Zm0 4a4 4 0 0 0-1.7 7.62.75.75 0 0 0 .64-1.36 2.5 2.5 0 1 1 2.12 0 .75.75 0 1 0 .64 1.36A4 4 0 0 0 12 6Zm0 3.5a1.5 1.5 0 0 0-1.5 1.5c0 .5.25.95.63 1.22L10.6 21a1.4 1.4 0 0 0 2.8 0l-.53-8.78A1.5 1.5 0 0 0 12 9.5Z"/></svg>Apple Podcasts</a>
-          <a class="btn line" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>YouTube</a>
+          <a class="btn line" href="https://www.youtube.com/@listenheirloom"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>YouTube</a>
         </div>
       </div>
     </div>
@@ -260,8 +257,8 @@
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top">Heirloom</a>
-    <nav aria-label="Elsewhere"><a href="#">Spotify</a><a href="#">Apple Podcasts</a><a href="#">YouTube</a><a href="#">X</a><a href="#">Instagram</a></nav>
+    <a class="logo" href="#top" aria-label="Heirloom"><img src="brand/tomato.svg" alt="" width="52" height="44"><span>Heir<i>loom</i></span></a>
+    <nav aria-label="Elsewhere"><a href="#">Spotify</a><a href="#">Apple Podcasts</a><a href="https://www.youtube.com/@listenheirloom">YouTube</a><a href="https://x.com/heirloompod">X</a><a href="https://www.instagram.com/heirloompod/">Instagram</a></nav>
     <span>© <span id="yr">2026</span> · Photos: Unsplash</span>
   </div>
 </footer>
@@ -269,7 +266,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
   <div class="card">
     <button class="close" id="m-close" aria-label="Close">×</button>
-    <div class="top"><div class="logo">Heirloom</div></div>
+    <div class="top"><div class="logo"><img src="brand/tomato.svg" alt="" width="52" height="44"><span>Heir<i>loom</i></span></div></div>
     <div class="body">
       <h2 id="modal-title">Get every episode first.</h2>
       <form id="m-form">
